@@ -19,7 +19,9 @@ export default function Login() {
     const res = await login(email, password)
     if (res.success) {
       toast.success('Welcome back!', 'Logged in successfully')
-      nav(from, { replace: true })
+      const dest = from === '/login' || from === '/' ? '/' : from
+      // Use window.location for hard redirect to ensure state is fresh
+      setTimeout(() => { window.location.href = dest }, 300)
     } else {
       toast.error('Login failed', res.error)
     }

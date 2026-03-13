@@ -1,8 +1,12 @@
 import axios from 'axios'
 
+const BACKEND = 'https://learn-hub-q3wz.onrender.com'
+const BASE = import.meta.env.DEV ? '/api' : `${BACKEND}/api`
+
 const api = axios.create({
-  baseURL: '/api',
-  headers: { 'Content-Type': 'application/json' }
+  baseURL: BASE,
+  headers: { 'Content-Type': 'application/json' },
+  withCredentials: false
 })
 
 api.interceptors.request.use(config => {
@@ -23,7 +27,6 @@ api.interceptors.response.use(
   }
 )
 
-// Auth
 export const authAPI = {
   login: d => api.post('/auth/login', d),
   signup: d => api.post('/auth/signup', d),
@@ -31,8 +34,6 @@ export const authAPI = {
   notifications: () => api.get('/auth/notifications'),
   markRead: () => api.post('/auth/notifications/read'),
 }
-
-// Courses
 export const coursesAPI = {
   getAll: params => api.get('/courses', { params }),
   getOne: id => api.get(`/courses/${id}`),
@@ -42,8 +43,6 @@ export const coursesAPI = {
   mine: () => api.get('/courses/instructor/mine'),
   categories: () => api.get('/courses/categories'),
 }
-
-// Enrollment
 export const enrollAPI = {
   enroll: courseId => api.post('/enroll', { courseId }),
   myCourses: () => api.get('/enroll/mycourses'),
@@ -51,33 +50,23 @@ export const enrollAPI = {
   check: courseId => api.get(`/enroll/check/${courseId}`),
   students: courseId => api.get(`/enroll/students/${courseId}`),
 }
-
-// Payments
 export const paymentAPI = {
   checkout: d => api.post('/payment/checkout', d),
   history: () => api.get('/payment/history'),
 }
-
-// Quiz
 export const quizAPI = {
   get: courseId => api.get(`/quiz/${courseId}`),
   submit: d => api.post('/quiz/submit', d),
   result: courseId => api.get(`/quiz/result/${courseId}`),
   create: d => api.post('/quiz', d),
 }
-
-// Reviews
 export const reviewAPI = {
   add: d => api.post('/reviews', d),
   delete: id => api.delete(`/reviews/${id}`),
 }
-
-// Certificate
 export const certAPI = {
   get: courseId => api.get(`/certificate/${courseId}`),
 }
-
-// Admin
 export const adminAPI = {
   analytics: () => api.get('/admin/analytics'),
   users: () => api.get('/admin/users'),
@@ -85,5 +74,4 @@ export const adminAPI = {
   changeRole: (id, role) => api.patch(`/admin/users/${id}/role`, { role }),
   deleteCourse: id => api.delete(`/admin/courses/${id}`),
 }
-
 export default api
