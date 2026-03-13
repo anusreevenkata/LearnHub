@@ -1,0 +1,11 @@
+const r = require('express').Router();
+const c = require('../controllers/courseController');
+const { protect, instructor } = require('../middleware/auth');
+r.get('/categories', c.getCategories);
+r.get('/', c.getCourses);
+r.get('/instructor/mine', protect, instructor, c.getMyCourses);
+r.get('/:id', c.getCourse);
+r.post('/', protect, instructor, c.createCourse);
+r.put('/:id', protect, instructor, c.updateCourse);
+r.delete('/:id', protect, instructor, c.deleteCourse);
+module.exports = r;
