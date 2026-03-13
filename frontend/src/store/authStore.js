@@ -1,8 +1,20 @@
 import { create } from 'zustand'
 import { authAPI } from '../services/api'
 
+// Safe parser — never crashes even if localStorage has "undefined" or corrupt data
+function safeParse(key) {
+  try {
+    const val = localStorage.getItem(key)
+    if (!val || val === 'undefined' || val === 'null') return null
+    return JSON.parse(val)
+  } catch {
+    localStorage.removeItem(key)
+    return null
+  }
+}
+
 const useAuthStore = create((set, get) => ({
-  user: JSON.parse(localStorage.getItem('user') || 'null'),
+  user: safeParse('user'),
   token: localStorage.getItem('token') || null,
   loading: false,
   error: null,
